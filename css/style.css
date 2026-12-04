@@ -1,46 +1,123 @@
-/* ===== Huisstijl ===== */
 :root {
-    --kleur-lime: #E1FF69;
-    --kleur-zwart: #000000;
-    --kleur-wit: #FFFFFF;
-    --kleur-lichtgrijs: #DBDBDB;
-    --kleur-grijs: #ACACAC;
+    --color-lime: #E1FF69;
+    --color-black: #000000;
+    --color-white: #FFFFFF;
+    --color-light-grey: #DBDBDB;
+    --color-grey: #ACACAC;
 
-    --lettertype: "Poppins", sans-serif;
+    --font-main: "Poppins", sans-serif;
     --stroke: 15px;
-}
 
-/* ===== Reset en basis ===== */
-*,
-*::before,
-*::after {
-    box-sizing: border-box;
+    --weight-regular: 400;
+    --weight-semibold: 600;
+    --weight-bold: 700;
+    --weight-black: 900;
 }
 
 body {
     margin: 0;
-    font-family: var(--lettertype);
-    font-weight: 900;
-    font-size: 1rem;          /* 16px */
-    color: var(--kleur-wit);
-    background-color: var(--kleur-zwart);
+    font-family: var(--font-main);
+    font-weight: var(--weight-black);
+    font-size: 12pt;
+    color: var(--color-white);
+    background-color: var(--color-black);
     line-height: 1.4;
 }
 
-/* ===== Typografie ===== */
 h1 {
-    font-size: clamp(2.5rem, 10vw, 4.6875rem);   /* max 75px */
-    color: var(--kleur-lime);
+    font-size: clamp(30pt, 10vw, 750pt);
+    color: var(--color-lime);
     text-transform: uppercase;
     line-height: 1;
     margin: 0;
 }
 
 a {
-    color: var(--kleur-lime);
+    color: var(--color-lime);
 }
 
-img {
-    max-width: 100%;
-    height: auto;
+/* ===== Header and navigation ===== */
+.site-header {
+    padding: 16px;
+}
+
+.main-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+}
+
+.main-nav a {
+    padding: 8px 16px;
+    border: 3px solid var(--color-lime);
+    background-color: var(--color-black);
+    color: var(--color-lime);
+    text-decoration: none;
+    text-transform: uppercase;
+    font-size: clamp(14px, 3.5vw, 16px);
+}
+
+.main-nav a[aria-current="page"],
+.main-nav a:hover,
+.main-nav a:focus-visible {
+    background-color: var(--color-lime);
+    color: var(--color-black);
+}
+
+/* ===== Intro ===== */
+.intro {
+    padding: 32px 16px;
+    text-align: center;
+    /* Temporary placeholder: will be replaced by the chrome background image */
+    background-color: var(--color-grey);
+}
+
+.intro__name {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.intro__name span {
+    padding: 0 12px;
+    background-color: var(--color-black);
+}
+
+.intro__contact {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    margin: 24px 0;
+    padding: 0;
+    list-style: none;
+}
+
+.intro__contact a {
+    padding: 4px 12px;
+    background-color: var(--color-black);
+    color: var(--color-lime);
+    text-decoration: none;
+}
+
+.intro__text {
+    max-width: 480px;
+    margin: 0 auto;
+    line-height: 2;
+    text-align: left;
+}
+
+.label {
+    padding: 5px 8px;
+    background-color: var(--color-black);
+    /* Keeps the black box around every line when the text wraps */
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+}
+
+.label strong {
+    color: var(--color-lime);
+    font-weight: var(--weight-black);
 }
