@@ -4,6 +4,12 @@
     --color-off-white: #F2F0E9;
 }
 
+@property --left-split {
+    syntax: "<percentage>";
+    inherits: true;
+    initial-value: 0%;
+}
+
 html {
     scroll-behavior: smooth;
     height: 100%;
@@ -17,6 +23,14 @@ body {
 
 /* Hero */
 .hero {
+    --link-size: clamp(14px, 2.1vw, 40px);
+    --arrow-offset: -0.08em;
+
+    --left-split: 0%;
+    transition: --left-split 0.5s ease;
+
+    position: relative;
+    overflow: hidden;
     min-height: 100%;
     padding: 60px 0;
     box-sizing: border-box;
@@ -27,6 +41,8 @@ body {
 }
 
 .hero__nav {
+    position: relative;
+    z-index: 1;
     width: 100%;
     display: flex;
     align-items: center;
@@ -36,6 +52,34 @@ body {
     box-sizing: border-box;
 }
 
+.hero__link {
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    font-weight: 700;
+    font-size: var(--link-size);
+    color: var(--color-black);
+    text-decoration: none;
+    transition: font-size 0.5s ease, color 0.5s ease;
+}
+
+.hero__link--left {
+    order: -1;
+    justify-content: center;
+}
+
+.hero__link--right {
+    order: 1;
+    justify-content: center;
+}
+
+.hero__arrow {
+    position: relative;
+    top: var(--arrow-offset);
+    line-height: 1;
+}
+
 .hero__name {
     order: 0;
     margin: 0;
@@ -43,6 +87,17 @@ body {
     font-size: clamp(60px, 10vw, 140px);
     line-height: 1;
     text-align: center;
+
+    /* Letters are filled with a gradient that follows the left panel's edge */
+    color: transparent;
+    background-image: linear-gradient(
+        to right,
+        var(--color-lime) var(--left-split),
+        var(--color-black) var(--left-split)
+    );
+    background-attachment: fixed;
+    -webkit-background-clip: text;
+    background-clip: text;
 }
 
 /* Each part of the name gets its own line */
@@ -50,28 +105,56 @@ body {
     display: block;
 }
 
-/* Desktop: links left and right of the name */
-.hero__link {
-    flex: 1;
-    font-weight: 700;
-    font-size: clamp(14px, 2.1vw, 40px);
-    color: var(--color-black);
-    text-decoration: none;
+/* Colored panels behind each side of the hero */
+.hero::before,
+.hero::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 0;
+    z-index: 0;
 }
 
-.hero__link--left {
-    order: -1;
-    text-align: center;
+/* Left panel follows the shared variable, so it has no transition of its own */
+.hero::before {
+    left: 0;
+    width: var(--left-split);
+    background-color: var(--color-black);
 }
 
-.hero__link--right {
-    order: 1;
-    text-align: center;
+/* Right panel does not affect the name, so it can animate on its own */
+.hero::after {
+    right: 0;
+    background-color: var(--color-off-white);
+    transition: width 0.5s ease;
 }
 
-.hero__link:hover,
-.hero__link:focus-visible {
-    text-decoration: underline;
+/* Hover effect only on desktop-style layout with a real mouse */
+@media (hover: hover) and (orientation: landscape) and (min-width: 701px) {
+    .hero:has(.hero__link--left:is(:hover, :focus-visible)) {
+        --left-split: 50%;
+    }
+
+    .hero:has(.hero__link--right:is(:hover, :focus-visible))::after {
+        width: 50%;
+    }
+
+    /* Hovered link grows, the other one shrinks */
+    .hero:has(.hero__link--left:is(:hover, :focus-visible)) .hero__link--left,
+    .hero:has(.hero__link--right:is(:hover, :focus-visible)) .hero__link--right {
+        font-size: calc(var(--link-size) * 1.2);
+    }
+
+    .hero:has(.hero__link--left:is(:hover, :focus-visible)) .hero__link--right,
+    .hero:has(.hero__link--right:is(:hover, :focus-visible)) .hero__link--left {
+        font-size: calc(var(--link-size) * 0.85);
+    }
+
+    /* Text must stay readable on the black panel */
+    .hero__link--left:is(:hover, :focus-visible) {
+        color: var(--color-lime);
+    }
 }
 
 /* Phone and tablet (portrait): name on top, two square buttons below */
@@ -101,6 +184,7 @@ body {
         border: 3px solid var(--color-black);
         border-radius: 0;
         box-shadow: 6px 6px 0 var(--color-black);
+        justify-content: center;
     }
 
     .hero__link--left,
