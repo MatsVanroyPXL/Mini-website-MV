@@ -353,4 +353,80 @@ body {
     margin: 0;
 }
 
+.card-collage {
+    box-sizing: border-box;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 30px;
+    overflow: hidden;
+}
+
+.card-collage img {
+    box-sizing: border-box;
+    width: 50%;
+    height: auto;
+    border: 10px solid #000000;
+}
+
+.card-collage img:nth-child(1) {
+    background: #E1FF69;
+    transform: rotate(-5deg);
+}
+
+.card-collage img:nth-child(2) {
+    transform: rotate(4deg);
+}
+
+.card-collage img:nth-child(3) {
+    position: relative;
+    width: 55%;
+    margin-top: -12%;
+    background: #FFFFFF;
+    transform: rotate(-2deg);
+}
+
+.card-collage--wide img,
+.card-collage--wide img:nth-child(2) {
+    width: 90%;
+}
+
+.card-collage--wide img:nth-child(1) {
+    margin-right: 10%;
+    transform: rotate(-3deg);
+}
+
+.card-collage--wide img:nth-child(2) {
+    margin: -6% 0 0 10%;
+    transform: rotate(3deg);
+}
+
+@media (min-width: 901px) {
+    .project .card-collage {
+        flex: 1;
+        min-width: 0;
+    }
+}
+
+@media (max-width: 600px) {
+    .card-collage {
+        padding: 16px;
+    }
+
+    .card-collage img {
+        border-width: 5px;
+    }
+}
+
+.project .card-collage.card-collage--card {
+    flex: 0 1 500px;
+    max-width: 500px;
+    padding: 20px;
+    border: none;
+}
+
 /* ---------------------- Portfolio Page ---------------------- */
